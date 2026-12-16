@@ -12,7 +12,7 @@ function App() {
   const [errorInfo, setErrorInfo] = useState(null);
 
   useEffect(() => {
-    fetch(`http://api.airvisual.com/v2/nearest_city?key=${APIKEY}`)
+    fetch(`https://api.airvisual.com/v2/nearest_city?key=${APIKEY}`)
       .then((response) => {
         console.log(response);
         if (!response.ok)
@@ -54,7 +54,7 @@ function App() {
             <div className="info-icon-container">
               <img
                 className="info-icon"
-                src={`/icons/${wheatherData.iconID}.svg`}
+                src={`${import.meta.env.BASE_URL}icons/${wheatherData.iconID}.svg`}
                 alt="wheather"
               />
             </div>
